@@ -39,8 +39,8 @@ export function FashionClient({ user, activities, photos, items }: FashionClient
   const router = useRouter()
   const [tab, setTab] = useState<Tab>('items')
   const [showNames, setShowNames] = useState(true)
-  const [sort, setSort] = useState<SortKey>('wear_asc')
-  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState<SortKey>('worth_it_desc')
+  const [search, setSearch] = useState('-#unwanted -#too-tight')
   const [activeCategory,    setActiveCategory]    = useState<string | null>(null)
   const [activeSubcategory, setActiveSubcategory] = useState<string | null>(null)
   const [activeColor,       setActiveColor]       = useState<string | null>(null)
@@ -84,8 +84,10 @@ export function FashionClient({ user, activities, photos, items }: FashionClient
   ]
 
   const rawQ = search.toLowerCase().trim()
-  const tagTokens = rawQ.match(/#\w+/g)?.map(t => t.slice(1)) ?? []
-  const textQ = rawQ.replace(/#\w+/g, '').trim()
+  const qTokens = rawQ.split(/\s+/).filter(Boolean)
+  const tagTokens = qTokens.filter(t => t.startsWith('#') && t.length > 1).map(t => t.slice(1))
+  const excludeTagTokens = qTokens.filter(t => t.startsWith('-#') && t.length > 2).map(t => t.slice(2))
+  const textQ = qTokens.filter(t => !t.startsWith('#') && !t.startsWith('-#')).join(' ')
 
   const sortedItems = [...items]
     .filter(i => {
@@ -95,9 +97,10 @@ export function FashionClient({ user, activities, photos, items }: FashionClient
       if (activeColor       && i.color       !== activeColor)       return false
       if (activeSeason      && !(i.seasons ?? []).includes(activeSeason))   return false
       if (activeOccasion    && !(i.occasions ?? []).includes(activeOccasion)) return false
-      if (tagTokens.length > 0) {
+      if (tagTokens.length > 0 || excludeTagTokens.length > 0) {
         const itemTags = (i.tags ?? []).map(t => t.toLowerCase())
         if (!tagTokens.every(t => itemTags.includes(t))) return false
+        if (excludeTagTokens.some(t => itemTags.includes(t))) return false
       }
       if (textQ) {
         const hay = [i.name, i.brand, ...(i.tags ?? [])].filter(Boolean).join(' ').toLowerCase()
@@ -248,7 +251,7 @@ export function FashionClient({ user, activities, photos, items }: FashionClient
 
         <div className="px-5 pt-4">
           <MobileSearchBar
-            placeholder="Search name, brand, #tag…"
+            placeholder="Search name, brand, #tag, -#tag…"
             aria-label="Search fashion items"
             value={search}
             onChange={setSearch}

@@ -16,17 +16,17 @@ export interface WorthItResult {
 }
 
 function calcTargetUses(price: number): number {
-  if (price <     5_000) return   5
-  if (price <    50_000) return  10
-  if (price <   100_000) return  15
-  if (price <   250_000) return  25
-  if (price <   500_000) return  30
-  if (price <  1_000_000) return  35
-  if (price <  2_000_000) return  40
-  if (price <  5_000_000) return  45
-  if (price < 10_000_000) return  50
-  if (price < 25_000_000) return  75
-  if (price < 50_000_000) return 100
+  if (price <=     5_000) return   5
+  if (price <=    50_000) return  10
+  if (price <=   100_000) return  15
+  if (price <=   250_000) return  25
+  if (price <=   500_000) return  30
+  if (price <=  1_000_000) return  35
+  if (price <=  2_000_000) return  40
+  if (price <=  5_000_000) return  45
+  if (price <= 10_000_000) return  50
+  if (price <= 25_000_000) return  75
+  if (price <= 50_000_000) return 100
   return 150
 }
 
