@@ -8,6 +8,7 @@ import {
   addLookbookPhoto, updateLookbookPhoto, deleteLookbookPhoto,
   linkOutfitToPhoto, unlinkOutfitFromPhoto,
 } from '@/app/actions'
+import { backdropDismiss } from '@/lib/backdrop'
 
 const LOOKBOOK_TAGS = ['Casual', 'Heritage', 'Preppy', 'Formal', 'Functional'] as const
 const PHOTO_TAGS = LOOKBOOK_TAGS
@@ -373,7 +374,7 @@ export function LookbookTab({ lookbooks, outfits, creating, onCreateClose }: Loo
 
       {/* Create lookbook modal */}
       {creating && (
-        <div className="fixed inset-0 z-50 flex items-end" onClick={onCreateClose}>
+        <div className="fixed inset-0 z-50 flex items-end" {...backdropDismiss(onCreateClose)}>
           <div className="w-full max-w-[430px] mx-auto bg-background rounded-t-3xl p-5 flex flex-col gap-4"
             style={{ paddingBottom: 'calc(32px + env(safe-area-inset-bottom, 0px))' }}
             onClick={e => e.stopPropagation()}>
@@ -396,7 +397,7 @@ export function LookbookTab({ lookbooks, outfits, creating, onCreateClose }: Loo
 
       {/* Detail sheet */}
       {freshDetail && (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/50" onClick={() => setDetail(null)}>
+        <div className="fixed inset-0 z-50 flex items-end bg-black/50" {...backdropDismiss(() => setDetail(null))}>
           <div className="w-full max-w-[430px] mx-auto bg-background rounded-t-3xl flex flex-col overflow-hidden"
             style={{ maxHeight: '92dvh', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
             onClick={e => e.stopPropagation()}>

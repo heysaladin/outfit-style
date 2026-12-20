@@ -5,6 +5,7 @@ import { X, ChevronDown, ChevronUp, Camera, Link } from 'lucide-react'
 import { updateItem } from '@/app/actions'
 import { TagInput } from './TagInput'
 import { CATEGORY_TREE, COLORS, SEASONS, OCCASIONS, getCategoryDef, getSubcategoryDef, type WardrobeItem } from '@/lib/types'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface EditClothModalProps {
   item: WardrobeItem
@@ -96,7 +97,7 @@ export function EditClothModal({ item, onClose }: EditClothModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" {...backdropDismiss(onClose)}>
       <div
         className="w-full bg-background rounded-t-3xl max-h-[95vh] overflow-y-auto border-t border-border"
         onClick={e => e.stopPropagation()}

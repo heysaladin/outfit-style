@@ -10,6 +10,7 @@ import { daysDiff } from '@/lib/date'
 import { cn } from '@/lib/utils'
 import { BottomNav } from '@/components/BottomNav'
 import { UserAvatarMenu } from '@/components/UserAvatarMenu'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface CalendarClientProps {
   logs: OutfitLog[]
@@ -214,7 +215,7 @@ export function CalendarClient({ logs, outfits, today }: CalendarClientProps) {
 
       {/* Day modal */}
       {selectedDate && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-end" onClick={() => setSelectedDate(null)}>
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-end" {...backdropDismiss(() => setSelectedDate(null))}>
           <div className="w-full bg-background rounded-t-3xl max-h-[80vh] overflow-y-auto border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3 mb-1" />

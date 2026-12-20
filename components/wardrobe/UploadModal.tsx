@@ -5,6 +5,7 @@ import { X, ImagePlus, ChevronDown, ChevronUp, Link } from 'lucide-react'
 import { uploadItem } from '@/app/actions'
 import { TagInput } from './TagInput'
 import { CATEGORY_TREE, COLORS, SEASONS, OCCASIONS, getCategoryDef, getSubcategoryDef } from '@/lib/types'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface UploadModalProps {
   open: boolean
@@ -115,7 +116,7 @@ export function UploadModal({ open, onClose }: UploadModalProps) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 flex items-end" onClick={handleClose}>
+    <div className="fixed inset-0 z-50 bg-black/70 flex items-end" {...backdropDismiss(handleClose)}>
       <div
         className="w-full bg-background rounded-t-3xl max-h-[95vh] overflow-y-auto border-t border-border"
         onClick={e => e.stopPropagation()}

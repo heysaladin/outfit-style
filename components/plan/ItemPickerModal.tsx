@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { X, Check } from 'lucide-react'
 import { addToPlan, removeFromPlan } from '@/app/actions'
 import { CATEGORY_TREE, type WardrobeItem, type PlanEntry } from '@/lib/types'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface ItemPickerModalProps {
   open: boolean
@@ -47,7 +48,7 @@ export function ItemPickerModal({ open, date, dayPlans, allItems, onClose }: Ite
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 flex items-end" onClick={onClose}>
+    <div className="fixed inset-0 z-50 bg-black/70 flex items-end" {...backdropDismiss(onClose)}>
       <div
         className="w-full bg-background rounded-t-3xl max-h-[85vh] flex flex-col border-t border-border"
         onClick={e => e.stopPropagation()}

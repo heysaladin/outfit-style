@@ -9,6 +9,7 @@ import { MobileButton } from '@/components/ui/mobile-shims'
 import { COLORS, SEASONS, DECLUTTER_STATUSES, getCategoryLabel, type WardrobeItem, type Wardrobe } from '@/lib/types'
 import { EditClothModal } from './EditClothModal'
 import { WorthCard } from '@/components/worth/WorthCard'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface ItemDetailModalProps {
   item: WardrobeItem | null
@@ -84,7 +85,7 @@ export function ItemDetailModal({ item, wardrobes, user, onClose }: ItemDetailMo
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden="true">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" {...backdropDismiss(onClose)}>
       <div
         role="dialog"
         aria-modal="true"

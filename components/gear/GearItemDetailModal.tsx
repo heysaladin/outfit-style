@@ -6,6 +6,7 @@ import { X, Trash2, Pencil, CheckCircle2, Upload, Tag, Link } from 'lucide-react
 import { deleteGearItem, updateGearItem, setGearItemStatus, flagGearDeclutter } from '@/app/actions'
 import { HOBBIES, HOBBY_META_FIELDS, GEAR_CONDITIONS, DECLUTTER_STATUSES, type GearItem } from '@/lib/types'
 import { WorthCard } from '@/components/worth/WorthCard'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface GearItemDetailModalProps {
   item: GearItem | null
@@ -55,7 +56,7 @@ export function GearItemDetailModal({ item, onClose }: GearItemDetailModalProps)
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" {...backdropDismiss(onClose)}>
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background rounded-t-2xl max-h-[92vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}

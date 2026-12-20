@@ -131,8 +131,8 @@ function FashionValueSection({ totalInvested, worthItAccum, progressWorth }: {
       </div>
 
       {pwOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={() => setPwOpen(false)}>
-          <div className="absolute inset-0 bg-black/40" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/40" onClick={() => setPwOpen(false)} />
           <div
             className="relative bg-background rounded-2xl shadow-xl p-5 w-[280px] flex flex-col gap-3"
             onClick={e => e.stopPropagation()}

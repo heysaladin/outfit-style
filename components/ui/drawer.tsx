@@ -5,10 +5,13 @@ import { cn } from "@/lib/utils"
 
 const Drawer = ({
   shouldScaleBackground = true,
+  // Only the handle drags the sheet, so scrolling content down never dismisses it.
+  handleOnly = true,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
   <DrawerPrimitive.Root
     shouldScaleBackground={shouldScaleBackground}
+    handleOnly={handleOnly}
     {...props}
   />
 )
@@ -46,7 +49,11 @@ const DrawerContent = React.forwardRef<
       )}
       {...props}
     >
-      <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" />
+      <DrawerPrimitive.Handle
+        preventCycle
+        className="mt-4"
+        style={{ width: 100, height: 8, opacity: 1, background: "var(--muted)" }}
+      />
       {children}
     </DrawerPrimitive.Content>
   </DrawerPortal>

@@ -24,6 +24,7 @@ import { UserAvatarMenu } from '@/components/UserAvatarMenu'
 import { calcWorthIt } from '@/lib/worth'
 import { cn } from '@/lib/utils'
 import { formatDateLabel } from '@/lib/date'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface OutfitsClientProps {
   outfits: Outfit[]
@@ -651,7 +652,7 @@ export function OutfitsClient({ outfits, allItems, wardrobeCollections, logs, lo
 
       {/* ── Create Outfit modal ───────────────────────────────────────────── */}
       {creating && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-end" onClick={() => { setCreating(false); resetCreate() }}>
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-end" {...backdropDismiss(() => { setCreating(false); resetCreate() })}>
           <div className="w-full bg-background rounded-t-3xl max-h-[92vh] flex flex-col border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3 mb-1 flex-shrink-0" />
@@ -687,7 +688,7 @@ export function OutfitsClient({ outfits, allItems, wardrobeCollections, logs, lo
 
       {/* ── Create Wardrobe Collection modal ──────────────────────────────── */}
       {wcCreating && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-end" onClick={() => { setWcCreating(false); resetWcCreate() }}>
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-end" {...backdropDismiss(() => { setWcCreating(false); resetWcCreate() })}>
           <div className="w-full bg-background rounded-t-3xl max-h-[92vh] flex flex-col border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3 mb-1 flex-shrink-0" />
@@ -715,7 +716,7 @@ export function OutfitsClient({ outfits, allItems, wardrobeCollections, logs, lo
 
       {/* ── Outfit detail modal ───────────────────────────────────────────── */}
       {detail && (
-        <div className="fixed inset-0 z-50 bg-black/70" onClick={() => { setDetail(null); setConfirmUse(false); setConfirmDelete(false) }}>
+        <div className="fixed inset-0 z-50 bg-black/70" {...backdropDismiss(() => { setDetail(null); setConfirmUse(false); setConfirmDelete(false) })}>
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background rounded-t-3xl max-h-[88vh] overflow-y-auto border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3" />
@@ -814,7 +815,7 @@ export function OutfitsClient({ outfits, allItems, wardrobeCollections, logs, lo
 
       {/* ── Wardrobe Collection detail modal ──────────────────────────────── */}
       {wcDetail && !wcEditing && (
-        <div className="fixed inset-0 z-50 bg-black/70" onClick={() => { setWcDetail(null); exitWcUseMode(); setConfirmWcDelete(false) }}>
+        <div className="fixed inset-0 z-50 bg-black/70" {...backdropDismiss(() => { setWcDetail(null); exitWcUseMode(); setConfirmWcDelete(false) })}>
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background rounded-t-3xl max-h-[88vh] overflow-y-auto border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3" />
@@ -944,7 +945,7 @@ export function OutfitsClient({ outfits, allItems, wardrobeCollections, logs, lo
 
       {/* ── Post Outfit sheet ─────────────────────────────────────────────── */}
       {posting && detail && (
-        <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" onClick={() => { setPosting(false); setPostCaption('') }}>
+        <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" {...backdropDismiss(() => { setPosting(false); setPostCaption('') })}>
           <div className="w-full bg-background rounded-t-3xl max-h-[80vh] flex flex-col border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3 mb-1 flex-shrink-0" />
@@ -981,7 +982,7 @@ export function OutfitsClient({ outfits, allItems, wardrobeCollections, logs, lo
 
       {/* ── Edit Outfit modal ─────────────────────────────────────────────── */}
       {editing && detail && (
-        <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" onClick={() => setEditing(false)}>
+        <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" {...backdropDismiss(() => setEditing(false))}>
           <div className="w-full bg-background rounded-t-3xl max-h-[92vh] flex flex-col border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3 mb-1 flex-shrink-0" />
@@ -1016,7 +1017,7 @@ export function OutfitsClient({ outfits, allItems, wardrobeCollections, logs, lo
 
       {/* ── Edit Wardrobe Collection modal ────────────────────────────────── */}
       {wcEditing && wcDetail && (
-        <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" onClick={() => setWcEditing(false)}>
+        <div className="fixed inset-0 z-[60] bg-black/70 flex items-end" {...backdropDismiss(() => setWcEditing(false))}>
           <div className="w-full bg-background rounded-t-3xl max-h-[92vh] flex flex-col border-t border-border"
             onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-border rounded-full mx-auto mt-3 mb-1 flex-shrink-0" />

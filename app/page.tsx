@@ -1126,8 +1126,8 @@ export default function Home() {
 
         {/* ── Add to your story picker sheet ── */}
         {addSheetOpen && (
-          <div className="fixed inset-0 z-50" onClick={() => setAddSheetOpen(false)}>
-            <div className="absolute inset-0 bg-black/60" />
+          <div className="fixed inset-0 z-50">
+            <div className="absolute inset-0 bg-black/60" onClick={() => setAddSheetOpen(false)} />
             <div
               className="absolute left-0 right-0 bottom-0 bg-background rounded-t-[20px] shadow-2xl px-5 pt-2 pb-8 flex flex-col gap-4"
               onClick={e => e.stopPropagation()}

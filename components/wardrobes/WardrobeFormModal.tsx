@@ -4,6 +4,7 @@ import { useRef, useTransition } from 'react'
 import { X } from 'lucide-react'
 import { createWardrobe, updateWardrobe } from '@/app/actions'
 import type { Wardrobe } from '@/lib/types'
+import { backdropDismiss } from '@/lib/backdrop'
 
 interface WardrobeFormModalProps {
   wardrobe?: Wardrobe | null
@@ -28,7 +29,7 @@ export function WardrobeFormModal({ wardrobe, onClose }: WardrobeFormModalProps)
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70" onClick={onClose}>
+    <div className="fixed inset-0 z-50 bg-black/70" {...backdropDismiss(onClose)}>
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background rounded-t-3xl max-h-[90vh] overflow-y-auto border-t border-border"
         onClick={e => e.stopPropagation()}
